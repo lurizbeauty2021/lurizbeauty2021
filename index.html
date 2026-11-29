@@ -1369,7 +1369,7 @@ h1, h2, h3, p { margin: 0; font-weight: 300; }
 .new-note { margin-top: 8px !important; color: var(--bordeaux) !important; }
 @media (prefers-reduced-motion: reduce) { .svc-new svg { animation: none; } }
 
-.shop-brands button.shop-tier-all { font-weight: 600; letter-spacing: .06em; text-transform: uppercase; border-color: var(--bordeaux); color: var(--bordeaux); }
+.shop-brands button.shop-tier-all { border-color: var(--bordeaux); color: var(--bordeaux); }
 .shop-brands button.shop-tier-all.on { background: var(--bordeaux); border-color: var(--bordeaux); color: var(--ivory); }
 .shop-brands button.shop-tier-all.on span { color: #f6dfae; }
 </style></head><body><div id="app" class="app" aria-live="polite"></div>
@@ -2600,7 +2600,7 @@ luxio() {
         </div>
         ${[['pro', 'Профессиональная косметика премиум‑класса', 'Средства, которыми работают наши мастера в салоне. Салонный уход L’Oréal, Kevin.Murphy, Lebel и других марок, чтобы сохранить результат процедуры и дома'], ['lux', 'Декоративная косметика и уход культовых брендов', 'Chanel, Dior, Charlotte Tilbury, Rhode и другие марки, которые выбирают визажисты и звёзды по всему миру']].map(([tier, title, sub]) => { const g = shops.filter((x) => (x.tier || 'pro') === tier); return g.length ? `<section class="shop-tier shop-tier-${tier}">
           <div class="shop-tier-head"><div class="shop-tier-title">${title}</div><div class="shop-tier-sub">${sub}</div></div>
-          <div class="shop-brands"><button class="shop-tier-all ${tierSel === tier ? 'on' : ''}" data-a="shop" data-id="tier-${tier}">Все <span>${g.reduce((n, x) => n + x.shop.products.length, 0)}</span></button>${g.map((x) => `<button class="${sel && sel.id === x.id ? 'on' : ''}" data-a="shop" data-id="${h(x.id)}">${h(x.name)} <span>${x.shop.products.length}</span></button>`).join('')}</div>
+          <div class="shop-brands"><button class="shop-tier-all ${tierSel === tier ? 'on' : ''}" data-a="shop" data-id="tier-${tier}">Все товары <span>${g.reduce((n, x) => n + x.shop.products.length, 0)}</span></button>${g.map((x) => `<button class="${sel && sel.id === x.id ? 'on' : ''}" data-a="shop" data-id="${h(x.id)}">${h(x.name)} <span>${x.shop.products.length}</span></button>`).join('')}</div>
         </section>` : ''; }).join('')}
         ${sel && (sel.shop.categories || []).length > 1 ? `<div class="seg shop-cats">
           <button class="${cat === 'all' ? 'on' : ''}" data-a="shopCat" data-id="all">Все</button>
